@@ -1,0 +1,23 @@
+name: Build Android APK
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build APK with Buildozer
+        uses: ArtemSBulgakov/buildozer-action@v1
+        with:
+          buildozer_version: stable
+          workdir: .
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: ledger-dashboard-apk
+          path: bin/*.apk
+          
